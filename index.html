@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reach 21: Blockchain Duel</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>⚔️ Reach 21: Blockchain Duel</h1>
+    <p class="sub">Two wallets take turns adding 1, 2 or 3. Whoever makes the total exactly equal to the target wins. Every rule is checked by the smart contract on Ethereum Sepolia.</p>
+  </header>
+
+  <main>
+    <section class="card" id="walletCard">
+      <h2>1. Wallet</h2>
+      <button id="connectBtn">Connect MetaMask</button>
+      <button id="switchBtn" class="hidden">Switch to Sepolia</button>
+      <p>Account: <span id="account" class="mono">not connected</span></p>
+      <p>Network: <span id="network">–</span></p>
+      <p>Contract: <a id="contractLink" class="mono" target="_blank" rel="noopener"></a></p>
+    </section>
+
+    <section class="card">
+      <h2>2. Current match</h2>
+      <div class="board">
+        <div><span class="label">Match #</span><span id="gId">–</span></div>
+        <div><span class="label">Status</span><span id="gStatus">–</span></div>
+        <div><span class="label">Target</span><span id="gTarget">–</span></div>
+        <div class="big"><span class="label">Total</span><span id="gTotal">–</span></div>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <p>Player 1: <span id="p1" class="mono">–</span> · wins: <span id="w1">0</span></p>
+      <p>Player 2: <span id="p2" class="mono">–</span> · wins: <span id="w2">0</span></p>
+      <p>Last move: <span id="lastMove">–</span></p>
+      <p id="turnInfo" class="notice">Connect a wallet to play.</p>
+      <p id="winnerInfo" class="winner hidden"></p>
+    </section>
+
+    <section class="card">
+      <h2>3. Actions</h2>
+      <div class="row">
+        <label for="targetInput">Target (15–31)</label>
+        <input id="targetInput" type="number" min="15" max="31" value="21">
+        <button id="createBtn">Create match</button>
+      </div>
+      <div class="row">
+        <button id="joinBtn">Join match</button>
+        <button id="cancelBtn" class="secondary">Cancel my waiting match</button>
+      </div>
+      <div class="row moves">
+        <button class="move" data-amount="1">+1</button>
+        <button class="move" data-amount="2">+2</button>
+        <button class="move" data-amount="3">+3</button>
+        <button id="forfeitBtn" class="secondary">Forfeit</button>
+      </div>
+      <p class="hint">Buttons are only a convenience: if you try a forbidden action, the contract rejects it.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. Transaction status</h2>
+      <p id="txStatus">No transaction yet.</p>
+      <ul id="txLog"></ul>
+    </section>
+
+    <section class="card rules">
+      <h2>Rules</h2>
+      <ol>
+        <li>Wallet 1 creates a match and chooses a target from 15 to 31 (default 21).</li>
+        <li>A different wallet joins. Player 1 moves first, then turns alternate.</li>
+        <li>Each move adds 1, 2 or 3. A move may not take the total above the target.</li>
+        <li>The player who reaches the target exactly wins; the win is stored on-chain.</li>
+        <li>After a match ends anyone can create a rematch; win counts are kept.</li>
+        <li>The creator can cancel a match nobody has joined; a player can forfeit an active match.</li>
+      </ol>
+      <p class="hint">Test network only (Sepolia test ETH). No real money, no bets.</p>
+    </section>
+  </main>
+
+  <footer>BIS Blockchain Game Lab · Group 1 · Ethereum Sepolia testnet</footer>
+  <script src="./app.js"></script>
+</body>
+</html>
