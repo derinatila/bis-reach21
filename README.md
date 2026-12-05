@@ -75,10 +75,10 @@ On Sepolia the match was ended with `forfeit` to save test ETH; the full game to
 
 | Member | Role | Explains in the demo |
 |---|---|---|
-| … | Game design / GitHub / demo | idea, rules, win condition |
-| … | Solidity developer | contract state, functions, `require` checks |
-| … | Frontend developer | MetaMask connection, Sepolia check, tx status |
-| … | Tester / documentation | Etherscan links, reload test, error scenario |
+| Derin Atila | Game design / GitHub / demo | idea, rules, win condition |
+| Derin Atila | Solidity developer | contract state, functions, `require` checks |
+| Derin Atila | Frontend developer | MetaMask connection, Sepolia check, tx status |
+| Derin Atila | Tester / documentation | Etherscan links, reload test, error scenario |
 
 ## 6. How to run
 
@@ -97,14 +97,14 @@ On Sepolia the match was ended with `forfeit` to save test ETH; the full game to
 
 ## 8. AI tools
 
-Code was drafted with the help of an AI assistant (Claude). The group reviewed the code, tested it in Remix VM and on Sepolia, and can explain every function.
+Code was drafted with the help of an AI assistant (Claude). The author reviewed the code, tested it in Remix VM and on Sepolia, and can explain every function.
 
 ## 9. Submission template
 
 ```
 Grupa: 1
 Spēles nosaukums: Reach 21: Blockchain Duel
-Dalībnieku lomas: …
+Dalībnieku lomas: Derin Atila – visas lomas (spēles dizains, Solidity, frontend, testēšana, dokumentācija)
 GitHub repozitorijs: https://github.com/derinatila/bis-reach21
 Spēles publiskā lapa: https://derinatila.github.io/bis-reach21/
 Sepolia līgums: 0x93fd8e0f940efecad45cd35b769efb144f402aec
