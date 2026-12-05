@@ -6,7 +6,7 @@ A two-player turn-based game on the **Ethereum Sepolia** testnet. All rules live
 |---|---|
 | Public game (GitHub Pages) | https://derinatila.github.io/bis-reach21/ |
 | Source code (GitHub) | https://github.com/derinatila/bis-reach21 |
-| Sepolia contract | `0x…` → `https://sepolia.etherscan.io/address/0x…` |
+| Sepolia contract | https://sepolia.etherscan.io/address/0x93fd8e0f940efecad45cd35b769efb144f402aec |
 | Example move transaction | `https://sepolia.etherscan.io/tx/0x…` |
 
 ## 1. Game rules (one-page description)
@@ -99,7 +99,7 @@ Spēles nosaukums: Reach 21: Blockchain Duel
 Dalībnieku lomas: …
 GitHub repozitorijs: https://github.com/derinatila/bis-reach21
 Spēles publiskā lapa: https://derinatila.github.io/bis-reach21/
-Sepolia līgums: 0x…
+Sepolia līgums: 0x93fd8e0f940efecad45cd35b769efb144f402aec
 Etherscan darījums: https://sepolia.etherscan.io/tx/0x…
 Kas darbojas: create/join, turn order, 1–3 moves, target check, winner, win stats after reload, rematch, cancel, forfeit
 Kas vēl nedarbojas / ierobežojumi: one match at a time, no timeout
