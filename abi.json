@@ -1,0 +1,19 @@
+[
+  "function MIN_TARGET() view returns (uint8)",
+  "function MAX_TARGET() view returns (uint8)",
+  "function MIN_STEP() view returns (uint8)",
+  "function MAX_STEP() view returns (uint8)",
+  "function gameId() view returns (uint256)",
+  "function wins(address) view returns (uint256)",
+  "function getGame() view returns (uint256 id, address player1, address player2, address turn, uint8 target, uint8 total, uint8 status, address winner, address lastMover, uint8 lastAmount)",
+  "function createGame(uint8 target)",
+  "function joinGame()",
+  "function makeMove(uint8 amount)",
+  "function cancelGame()",
+  "function forfeit()",
+  "event GameCreated(uint256 indexed gameId, address indexed player1, uint8 target)",
+  "event GameStarted(uint256 indexed gameId, address indexed player1, address indexed player2, uint8 target)",
+  "event MoveMade(uint256 indexed gameId, address indexed player, uint8 amount, uint8 newTotal)",
+  "event GameFinished(uint256 indexed gameId, address indexed winner, uint8 target)",
+  "event GameCancelled(uint256 indexed gameId, address indexed player1)"
+]
