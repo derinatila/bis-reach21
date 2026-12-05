@@ -7,7 +7,7 @@ A two-player turn-based game on the **Ethereum Sepolia** testnet. All rules live
 | Public game (GitHub Pages) | https://derinatila.github.io/bis-reach21/ |
 | Source code (GitHub) | https://github.com/derinatila/bis-reach21 |
 | Sepolia contract | https://sepolia.etherscan.io/address/0x93fd8e0f940efecad45cd35b769efb144f402aec |
-| Example move transaction | `https://sepolia.etherscan.io/tx/0x…` |
+| Example move transaction | https://sepolia.etherscan.io/tx/0x56f53ec60dc7809a4106fdf511a6897628191ae379e94ea21b188482a3918e21 |
 
 ## 1. Game rules (one-page description)
 
@@ -49,7 +49,7 @@ Run first in **Remix VM** (two accounts), then on **Sepolia** with two MetaMask 
 
 | # | Type | Steps | Expected | Remix VM (5 Dec 2026, solc 0.8.26) | Sepolia |
 |---|---|---|---|---|---|
-| T1 | Positive | Wallet A `createGame(21)`, wallet B `joinGame()`, alternate moves until total = 21 | `GameFinished`, winner shown, `wins` +1 | ✅ B reached 21 with +1; `getGame` status 3, winner B, `wins(B)` = 1 | ☐ tx: … |
+| T1 | Positive | Wallet A `createGame(21)`, wallet B `joinGame()`, alternate moves until total = 21 | `GameFinished`, winner shown, `wins` +1 | ✅ B reached 21 with +1; `getGame` status 3, winner B, `wins(B)` = 1 | ◐ match #1: create, join, A +3, B +3 confirmed (links below); ended by forfeit, not by reaching 21 |
 | T2 | Negative | During A's turn, wallet B calls `makeMove(1)` | Rejected: "Not your turn" | ✅ reverted "Not your turn" | ☐ |
 | T3 | Negative | Total 20, target 21, current player calls `makeMove(3)` | Rejected: "Move would exceed the target" | ✅ reverted "Move would exceed the target" | ☐ |
 | T4 | Negative | `makeMove(4)` | Rejected: "Move must be 1, 2 or 3" | ✅ reverted "Move must be 1, 2 or 3" | ☐ |
@@ -57,11 +57,19 @@ Run first in **Remix VM** (two accounts), then on **Sepolia** with two MetaMask 
 | T6 | Persistence | After a win, create a rematch; reload the page | New `gameId`, old wins kept | ✅ rematch created as game 2; `wins(B)` still 1 | ☐ reload test |
 | T7 | Negative | While a match is waiting, another wallet calls `createGame` | Rejected: "A game is already waiting or active" | ✅ reverted | – |
 | T8 | Negative / positive | B calls `cancelGame` on A's waiting match; then A cancels | B rejected "Only the creator can cancel"; A succeeds | ✅ both as expected | – |
-| T9 | Positive | Game 3: A forfeits an active match | B gets the win, `wins(B)` = 2, `wins(A)` = 0 | ✅ status 3, winner B, wins(B) = 2 | – |
+| T9 | Positive | Game 3: A forfeits an active match | B gets the win, `wins(B)` = 2, `wins(A)` = 0 | ✅ status 3, winner B, wins(B) = 2 | ✅ match #1: A forfeited, B wins = 1 (block 12276864) |
 
 The contract compiled in Remix with solc 0.8.26 (pragma `^0.8.20`) without errors.
 
-T1–T3 are the three mandatory tests from the assignment. Write the transaction links of T1 moves here: …
+T1–T3 are the three mandatory tests from the assignment. Sepolia run, 5 Dec 2026 (wallet A `0x441c…C725`, wallet B `0x51B5…0A58`, match #1, target 21):
+
+- createGame(21), A: https://sepolia.etherscan.io/tx/0x2d8909c982f767e11f3f238d6b85f39ae49c57f4dc04ab6ab3f04464ca9e6bcf
+- joinGame(), B: https://sepolia.etherscan.io/tx/0xbf7e774297a6ac11df6f54a7d4e4b347ac7e84f656149044dac18a82f2235b08
+- makeMove(3), A (total 3): https://sepolia.etherscan.io/tx/0x56f53ec60dc7809a4106fdf511a6897628191ae379e94ea21b188482a3918e21
+- makeMove(3), B (total 6): https://sepolia.etherscan.io/tx/0xb72371a14c7451560a998f06f9beb347a4f40798072813036949e2b1282734ac
+- forfeit(), A (B wins, wins(B) = 1): https://sepolia.etherscan.io/tx/0x0dcc0e3b754df854df4f4ab675782ce09d805a66db6549ac8d1d9bb0fdf44518
+
+On Sepolia the match was ended with `forfeit` to save test ETH; the full game to 21 and the rejections T2–T3 were tested in Remix VM.
 
 ## 5. Roles
 
@@ -100,7 +108,7 @@ Dalībnieku lomas: …
 GitHub repozitorijs: https://github.com/derinatila/bis-reach21
 Spēles publiskā lapa: https://derinatila.github.io/bis-reach21/
 Sepolia līgums: 0x93fd8e0f940efecad45cd35b769efb144f402aec
-Etherscan darījums: https://sepolia.etherscan.io/tx/0x…
+Etherscan darījums: https://sepolia.etherscan.io/tx/0x56f53ec60dc7809a4106fdf511a6897628191ae379e94ea21b188482a3918e21
 Kas darbojas: create/join, turn order, 1–3 moves, target check, winner, win stats after reload, rematch, cancel, forfeit
 Kas vēl nedarbojas / ierobežojumi: one match at a time, no timeout
 Kādi 3 testi izpildīti: T1 full game to win, T2 wrong wallet move rejected, T3 move over target rejected
