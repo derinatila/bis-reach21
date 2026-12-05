@@ -1,6 +1,6 @@
 // Reach 21 front end (ethers.js v6 + MetaMask). Game data is always read from the contract.
 // >>> After deploying Game.sol on Sepolia, paste the contract address here: <<<
-const CONTRACT_ADDRESS = "0x0000000000000000000000000000000000000000";
+const CONTRACT_ADDRESS = "0x93fd8e0f940efecad45cd35b769efb144f402aec";
 
 const SEPOLIA_CHAIN_ID = 11155111n;
 const SEPOLIA_HEX = "0xaa36a7";
